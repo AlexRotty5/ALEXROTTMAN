@@ -729,6 +729,62 @@ function HowItWorks() {
   );
 }
 
+const SOMNI_YOUTUBE_ID = 'IzciyUdWBiM';
+
+function SomniShowcaseVideo() {
+  return (
+    <section className="mt-32">
+      <motion.div
+        className="mb-8 max-w-2xl"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        <p
+          className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-600/90"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          Watch
+        </p>
+        <h2
+          className="text-3xl font-bold leading-tight text-gray-900 sm:text-4xl"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          See Somni in action
+        </h2>
+        <p
+          className="mt-4 text-lg leading-relaxed text-gray-600"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          The Stanford d.school capstone film — how Somni catches a dream in
+          the first seconds after you wake.
+        </p>
+      </motion.div>
+
+      <motion.div
+        className="overflow-hidden rounded-2xl bg-gray-950 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.45)] ring-1 ring-gray-200/80"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
+        <div className="relative aspect-video w-full">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${SOMNI_YOUTUBE_ID}`}
+            title="Catching Dreams Before They Fade — Stanford d.school Design Capstone Project 2026"
+            className="absolute inset-0 h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Form — four pieces assemble into one product                        */
 /* ------------------------------------------------------------------ */
@@ -2229,6 +2285,7 @@ const SomniPage = () => {
             </h1>
             <RecallTimeline />
             <HowItWorks />
+            <SomniShowcaseVideo />
           </motion.div>
         )}
 
